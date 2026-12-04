@@ -1,5 +1,27 @@
 # GitHub Actions workflows
 
+## Azure fork deployment
+
+In `mikefelder/hermes-agent`, inherited upstream workflows are disabled in
+GitHub Actions settings. The custom Azure regression workflow is preserved.
+New upstream workflow paths must also be disabled when importing future updates;
+do not assume new workflows inherit the settings of existing ones.
+
+[`deploy-azure.yml`](deploy-azure.yml) is the fork's reusable Azure build/deploy
+workflow. Start it through **Deploy Hermes to Azure** in
+[`mikefelder/hermes-agent-azure-terraform`](https://github.com/mikefelder/hermes-agent-azure-terraform/actions):
+choose `application-build` or `application` and provide a full reviewed fork
+commit SHA. Centralizing the manual entry point serializes infrastructure and
+application changes without a cross-repository token.
+
+The workflow explicitly uses public npm and PyPI inside Docker, retains the
+upstream dependency locks, pushes to existing private ACR, and deploys the
+resulting digest only after the caller's protected environment is approved.
+OIDC and environment variables belong to the caller repository, not this one.
+No deployment is permitted while the caller's state-migration gate is disabled.
+The following sections describe the inherited upstream workflows, not enabled
+automation for this fork.
+
 This directory has 47 workflow files. Most of them are **reusable workflows**
 (`on: workflow_call`). They never start on their own; an entry-point workflow
 calls them. This README covers what starts each workflow, which jobs it skips
