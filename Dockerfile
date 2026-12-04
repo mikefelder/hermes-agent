@@ -52,6 +52,12 @@ FROM debian:trixie-20261020@sha256:4c25275446ca371766b8b093c696782eabce06263fcca
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 
+ARG NPM_REGISTRY=https://registry.npmjs.org/
+ARG PYTHON_INDEX=https://pypi.org/simple/
+ENV npm_config_registry=${NPM_REGISTRY}
+ENV PIP_INDEX_URL=${PYTHON_INDEX}
+ENV UV_DEFAULT_INDEX=${PYTHON_INDEX}
+
 # The pm-pinned full Chromium lives in the managed tool store at
 # /opt/hermes/tools — outside the /opt/data volume mount, so the
 # build-time install survives the volume overlay at runtime. pm's

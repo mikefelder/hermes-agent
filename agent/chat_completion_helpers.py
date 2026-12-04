@@ -1800,6 +1800,9 @@ def _fallback_api_mode_resolved(agent, fb_provider: str, fb_model: str, fb_base_
     if _is_anthropic_wire_url(fb_base_url):
         # Named custom providers (cron-anthropic) resolve base_url from config; the hint pass never saw it.
         return "anthropic_messages"
+    if fb_provider == "azure-foundry":
+        from hermes_cli.models import azure_foundry_model_api_mode
+        return azure_foundry_model_api_mode(fb_model) or "chat_completions"
     if agent._is_azure_openai_url(fb_base_url):
         return "chat_completions"  # Azure serves gpt-5.x on /chat/completions — no Responses API.
     # Per-model provider exceptions stay inside the requires-responses predicate.
